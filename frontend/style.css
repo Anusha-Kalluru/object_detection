@@ -1,0 +1,326 @@
+/* =========================================
+   MODERN UI FOR SMART OBJECT DETECTION
+   ========================================= */
+
+:root {
+    --bg-dark: #0f172a;
+    --card-bg: #1e293b;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --danger: #ef4444;
+    --danger-hover: #dc2626;
+    --text-main: #e2e8f0;
+    --text-muted: #94a3b8;
+    --glass: rgba(30, 41, 59, 0.7);
+    --border: rgba(255, 255, 255, 0.1);
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- Typography --- */
+h1, h2, h3, h4 {
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+.accent-text {
+    color: var(--accent);
+}
+
+/* --- Layout --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    padding: 60px 20px;
+    background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%);
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+/* --- Panels & Cards --- */
+.panel {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow);
+}
+
+.section-title {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-title h2, .section-title h3 {
+    font-size: 1.25rem;
+    color: var(--text-main);
+}
+
+/* --- Controls --- */
+.controls-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.divider {
+    width: 1px;
+    height: 40px;
+    background: var(--border);
+}
+
+.stream-controls, .upload-controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* --- Buttons --- */
+.btn {
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn-primary { background: var(--accent); }
+.btn-primary:hover:not([disabled]) { background: var(--accent-hover); box-shadow: 0 0 15px rgba(59, 130, 246, 0.4); }
+
+.btn-danger { background: var(--danger); }
+.btn-danger:hover:not([disabled]) { background: var(--danger-hover); box-shadow: 0 0 15px rgba(239, 68, 68, 0.4); }
+
+.btn-secondary { background: #475569; }
+.btn-secondary:hover { background: #334155; }
+
+.btn-accent { background: #10b981; } /* Green for upload */
+.btn-accent:hover { background: #059669; }
+
+.btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+}
+.btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-main);
+}
+
+.btn[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: grayscale(1);
+}
+
+/* --- Upload Area --- */
+.upload-label {
+    padding: 10px 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.2s;
+}
+
+.upload-label:hover {
+    border-color: var(--accent);
+    color: var(--text-main);
+}
+
+/* --- Status & Alerts --- */
+.status-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.status-msg {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 15px 30px;
+    background: var(--glass);
+    border-radius: 50px;
+    border: 1px solid var(--border);
+}
+
+.meta-info {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* --- Inventory Grid --- */
+.inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 15px;
+}
+
+.count-item {
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    padding: 12px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.count-label {
+    text-transform: capitalize;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.count-value {
+    background: var(--accent);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+/* --- Results Display --- */
+.output-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: transform 0.3s;
+    box-shadow: var(--shadow);
+}
+
+.output-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-header {
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header h3, .card-header h4 {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.badge {
+    font-size: 0.7rem;
+    padding: 3px 8px;
+    background: rgba(59, 130, 246, 0.2);
+    color: var(--accent);
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+.image-wrapper {
+    position: relative;
+    background: #000;
+    width: 100%;
+    aspect-ratio: 16/9;
+}
+
+.image-wrapper.small {
+    aspect-ratio: 4/3;
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.main-view {
+    margin-bottom: 40px;
+}
+
+.prominent-card {
+    max-width: 900px;
+    margin: 0 auto;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.advanced-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* --- Footer --- */
+footer {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--border);
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .controls-group {
+        flex-direction: column;
+    }
+    .divider {
+        width: 80%;
+        height: 1px;
+    }
+    header h1 {
+        font-size: 1.8rem;
+    }
+    .prominent-card {
+        aspect-ratio: 4/3;
+    }
+}

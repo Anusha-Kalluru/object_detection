@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Assist - Object Detection System</title>
+    <!-- Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>🔍 Smart Object Detection <span class="accent-text">System</span></h1>
+            <p class="subtitle"></p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Control Panel Section -->
+        <section class="panel control-panel">
+            <div class="section-title">
+                <h2>🛠️ Control Center</h2>
+            </div>
+            
+            <div class="controls-group">
+                <div class="stream-controls">
+                    <button id="startBtn" class="btn btn-primary" onclick="startCapture()">▶️ Start Stream</button>
+                    <button id="stopBtn" class="btn btn-danger" onclick="stopCapture()" disabled>⏹️ Stop Stream</button>
+                    <button id="voiceToggle" class="btn btn-secondary">🔊 Voice ON</button>
+                </div>
+                
+                <div class="divider"></div>
+                
+                <div class="upload-controls">
+                    <label for="fileInput" class="upload-label">
+                        <input type="file" id="fileInput" accept="image/*" hidden>
+                        <span>📁 Choose Image</span>
+                    </label>
+                    <button onclick="uploadImage()" class="btn btn-accent">📤 Detect Image</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Warning & Status Bar -->
+        <section id="status-section" class="status-bar">
+            <p id="result" class="status-msg">System Idle. Waiting for input...</p>
+            <div id="detection-meta" class="meta-info">
+                <span id="speed-tag" style="display: none;">⚡ Process Time: <span id="process-time">0</span>ms</span>
+            </div>
+        </section>
+
+        <!-- Object Inventory (Count) Section -->
+        <section id="count-card" class="panel inventory-panel" style="display: none;">
+            <div class="section-title">
+                <h3>📦 Scene Inventory</h3>
+            </div>
+            <div id="objectCount" class="inventory-grid"></div>
+        </section>
+
+        <!-- Main Output Section -->
+        <section class="output-section">
+            <div class="main-view">
+                <div class="output-card prominent-card">
+                    <div class="card-header">
+                        <h3>Main Detection View</h3>
+                        <span class="badge">LIVE YOLOv8</span>
+                    </div>
+                    <div class="image-wrapper">
+                        <img id="img-yolo"  src="title.png" alt="Live Detection Stream" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced Toggle -->
+            <div class="advanced-header">
+                <button id="toggleBtn" class="btn btn-ghost" onclick="toggleAdvanced()">⚙️ Show Advanced Processing</button>
+            </div>
+
+            <!-- Advanced DIP Grid -->
+            <div id="advancedView" class="results-grid" style="display: none;">
+                <div class="output-card">
+                    <div class="card-header"><h4>Preprocessing</h4></div>
+                    <div class="image-wrapper small"><img id="img-preprocessed" alt="DIP Step 1" /></div>
+                </div>
+                <div class="output-card">
+                    <div class="card-header"><h4>Edge Detection</h4></div>
+                    <div class="image-wrapper small"><img id="img-edges" alt="DIP Step 2" /></div>
+                </div>
+                <div class="output-card">
+                    <div class="card-header"><h4>Segmentation</h4></div>
+                    <div class="image-wrapper small"><img id="img-segmented" alt="DIP Step 3" /></div>
+                </div>
+                <div class="output-card">
+                    <div class="card-header"><h4>Color Filtering</h4></div>
+                    <div class="image-wrapper small"><img id="img-color" alt="DIP Step 4" /></div>
+                </div>
+                <div class="output-card">
+                    <div class="card-header"><h4>Histogram</h4></div>
+                    <div class="image-wrapper small"><img id="img-hist" alt="DIP Step 5" /></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Background processing elements -->
+    <video id="video" autoplay playsinline style="display: none;"></video>
+    <canvas id="canvas" style="display: none;"></canvas>
+
+    <footer>
+        <p>&copy; 2024 Smart Object Detection Project | Powered by YOLOv8 & OpenCV</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
